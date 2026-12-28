@@ -1,5 +1,7 @@
 import json
 
+from nordnet_mcp.tool_annotations import READ_ONLY
+
 _client = None
 
 
@@ -10,7 +12,7 @@ def configure(client):
 
 def register_tools(app):
 
-    @app.tool()
+    @app.tool(annotations=READ_ONLY)
     async def get_instrument(instrument_id: str) -> str:
         """Get instrument details. Supports comma-separated IDs for batch lookup.
 
@@ -20,7 +22,7 @@ def register_tools(app):
         data = await _client.get(f"/instruments/{instrument_id}")
         return json.dumps(data, indent=2)
 
-    @app.tool()
+    @app.tool(annotations=READ_ONLY)
     async def lookup_instrument(lookup_type: str, lookup_value: str) -> str:
         """Find instrument by ISIN+currency+market or market identifier.
 
@@ -35,7 +37,7 @@ def register_tools(app):
         )
         return json.dumps(data, indent=2)
 
-    @app.tool()
+    @app.tool(annotations=READ_ONLY)
     async def search_stocks(query: str, limit: int = 20) -> str:
         """Search Nordnet's stock database with free text.
 
@@ -49,7 +51,7 @@ def register_tools(app):
         )
         return json.dumps(data, indent=2)
 
-    @app.tool()
+    @app.tool(annotations=READ_ONLY)
     async def check_suitability(instrument_id: int) -> str:
         """Check if an instrument is tradeable for your account.
 

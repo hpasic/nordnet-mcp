@@ -1,5 +1,7 @@
 import json
 
+from nordnet_mcp.tool_annotations import READ_ONLY
+
 _client = None
 
 
@@ -10,13 +12,13 @@ def configure(client):
 
 def register_tools(app):
 
-    @app.tool()
+    @app.tool(annotations=READ_ONLY)
     async def list_accounts() -> str:
         """List all Nordnet accounts with IDs and types."""
         data = await _client.get("/accounts")
         return json.dumps(data, indent=2)
 
-    @app.tool()
+    @app.tool(annotations=READ_ONLY)
     async def get_account_info(account_id: int) -> str:
         """Get account balances, buying power, and interest rates."""
         data = await _client.get(f"/accounts/{account_id}/info")
@@ -38,7 +40,7 @@ def register_tools(app):
         info = {k: v for k, v in info.items() if v is not None}
         return json.dumps(info, indent=2)
 
-    @app.tool()
+    @app.tool(annotations=READ_ONLY)
     async def get_positions(account_id: int) -> str:
         """Get all holdings/positions for an account.
 
@@ -62,7 +64,7 @@ def register_tools(app):
             positions.append(pos)
         return json.dumps(positions, indent=2)
 
-    @app.tool()
+    @app.tool(annotations=READ_ONLY)
     async def get_trades(account_id: int, days: int = 0) -> str:
         """Get executed trades for an account (0-7 days back).
 
@@ -76,19 +78,19 @@ def register_tools(app):
         data = await _client.get(f"/accounts/{account_id}/trades", params=params)
         return json.dumps(data, indent=2)
 
-    @app.tool()
+    @app.tool(annotations=READ_ONLY)
     async def get_ledgers(account_id: int) -> str:
         """Get currency ledger balances for an account."""
         data = await _client.get(f"/accounts/{account_id}/ledgers")
         return json.dumps(data, indent=2)
 
-    @app.tool()
+    @app.tool(annotations=READ_ONLY)
     async def get_orders(account_id: int) -> str:
         """Get active orders for an account."""
         data = await _client.get(f"/accounts/{account_id}/orders")
         return json.dumps(data, indent=2)
 
-    @app.tool()
+    @app.tool(annotations=READ_ONLY)
     async def get_daily_transactions(account_id: int) -> str:
         """Get today's transactions for an account."""
         data = await _client.get(
