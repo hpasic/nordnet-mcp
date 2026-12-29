@@ -11,6 +11,26 @@ Important:
   keeps its session alive on its own for as long as it keeps running (see Status).
 - Never commit your token or share your `.env` file.
 
+## Claude Desktop Extension (easiest — no technical setup)
+
+If you just use Claude Desktop and aren't comfortable with terminals, config files,
+or Docker, this is the option for you: a one-click install, no separate software of
+any kind.
+
+1. Download `nordnet-mcp.mcpb` from the [Releases page](https://github.com/hpasic/nordnet-mcp/releases).
+2. Open Claude Desktop → Settings → Extensions, and drag the downloaded file in (or
+   double-click it, depending on your OS).
+3. Click **Install**. You'll be asked which Nordnet market you're on — pick your
+   country and confirm.
+4. Ask Claude about your Nordnet account. It'll show you a QR code the first time;
+   scan it with the Nordnet mobile app to finish signing in.
+
+That's it — no Python, no `uv`, no Docker. Claude Desktop runs the server itself
+using its own built-in Python/[uv](https://docs.astral.sh/uv/) runtime
+([`manifest.json`](manifest.json) declares this), the same way it runs any other
+extension. For Claude Code or other MCP-capable agents, see [MCP client
+setup](#mcp-client-setup) below instead.
+
 ## Status
 
 The server can now log itself in: call the `nordnet_auth` tool (or just try any
@@ -193,26 +213,6 @@ If you'd rather not rely on the QR flow, you can provide a session token yoursel
 6. Copy its value and set it as `NORDNET_SESSION_TOKEN` in `.env` (or the MCP client's
    `env` block).
 7. It will usually look like a UUID-style value such as `7f3a91c2-5648-4dbe-8a17-29c4e6b1f053`.
-
-## Claude Desktop Extension (easiest — no technical setup)
-
-If you just use Claude Desktop and aren't comfortable with terminals, config files,
-or Docker, this is the option for you: a one-click install, no separate software of
-any kind.
-
-1. Download `nordnet-mcp.mcpb` from the [Releases page](https://github.com/hpasic/nordnet-mcp/releases).
-2. Open Claude Desktop → Settings → Extensions, and drag the downloaded file in (or
-   double-click it, depending on your OS).
-3. Click **Install**. You'll be asked which Nordnet market you're on — pick your
-   country and confirm.
-4. Ask Claude about your Nordnet account. It'll show you a QR code the first time;
-   scan it with the Nordnet mobile app to finish signing in.
-
-That's it — no Python, no `uv`, no Docker. Claude Desktop runs the server itself
-using its own built-in Python/[uv](https://docs.astral.sh/uv/) runtime
-([`manifest.json`](manifest.json) declares this), the same way it runs any other
-extension. For Claude Code or other MCP-capable agents, see [MCP client
-setup](#mcp-client-setup) above instead.
 
 ## Available tools
 
