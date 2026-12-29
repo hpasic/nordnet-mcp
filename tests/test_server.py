@@ -58,3 +58,15 @@ def test_create_app_no_token_does_not_raise():
         app = create_app()
 
     assert app is not None
+
+
+@pytest.mark.asyncio
+async def test_only_data_tools_are_marked_read_only(mock_env):
+    tools = await create_app().list_tools()
+    unmarked = {
+        t.name for t in tools
+        if t.annotations is None or t.annotations.readOnlyHint is not True
+    }
+
+    # Login changes session state, so it must not claim to be read-only.
+    assert unmarked == {"nordnet_auth", "nordnet_login_poll"}
